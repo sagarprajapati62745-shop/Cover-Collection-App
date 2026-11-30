@@ -171,7 +171,7 @@ fun CoverCollectionApp() {
                     imageUrl
                 }
 
-                val data = hashMapOf(
+                val data = hashMapOf<String, Any>(
                     "Model" to model.trim(),
                     "Price" to price.toDouble(),
                     "Quantity" to quantity.toLong(),
