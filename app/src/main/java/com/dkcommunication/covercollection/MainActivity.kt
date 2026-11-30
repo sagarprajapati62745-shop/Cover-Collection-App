@@ -463,4 +463,139 @@ fun CoverCollectionApp() {
                                         modifier = Modifier.fillMaxWidth()
                                     )
                                     OutlinedTextField(
-                                        value = pri
+                                
+value = price,
+                                        onValueChange = { price = it },
+                                        label = { Text("Price") },
+                                        modifier = Modifier.fillMaxWidth()
+                                    )
+
+                                    OutlinedTextField(
+                                        value = quantity,
+                                        onValueChange = { quantity = it },
+                                        label = { Text("Quantity") },
+                                        modifier = Modifier.fillMaxWidth()
+                                    )
+
+                                    Button(
+                                        onClick = { gallery.launch("image/*") },
+                                        colors = ButtonDefaults.buttonColors(
+                                            containerColor = Dark
+                                        ),
+                                        modifier = Modifier.padding(top = 10.dp)
+                                    ) {
+                                        Text("Choose Photo from Gallery", color = Gold)
+                                    }
+
+                                    if (selectedImage != null) {
+                                        Text("Photo selected")
+                                    }
+
+                                    Button(
+                                        onClick = { saveProduct() },
+                                        enabled = !busy,
+                                        colors = ButtonDefaults.buttonColors(
+                                            containerColor = Dark
+                                        ),
+                                        modifier = Modifier.padding(top = 10.dp)
+                                    ) {
+                                        Text(
+                                            if (editingId == null) "Add Product"
+                                            else "Update Product",
+                                            color = Gold
+                                        )
+                                    }
+
+                                    if (editingId != null) {
+                                        TextButton(onClick = { clearForm() }) {
+                                            Text("Cancel Edit")
+                                        }
+                                    }
+
+                                    if (message.isNotBlank()) {
+                                        Text(message)
+                                    }
+
+                                    HorizontalDivider(
+                                        Modifier.padding(vertical = 16.dp)
+                                    )
+
+                                    Text(
+                                        "Products",
+                                        fontSize = 20.sp,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                }
+
+                                items(products, key = { it.id }) { product ->
+                                    Card(
+                                        Modifier.fillMaxWidth()
+                                            .padding(vertical = 6.dp)
+                                    ) {
+                                        Column(Modifier.padding(12.dp)) {
+                                            Text(product.model, fontWeight = FontWeight.Bold)
+                                            Text("₹${product.price} • Qty ${product.quantity}")
+
+                                            Row {
+                                                TextButton(onClick = {
+                                                    model = product.model
+                                                    price = product.price.toString()
+                                                    quantity = product.quantity.toString()
+                                                    imageUrl = product.imageUrl
+                                                    selectedImage = null
+                                                    editingId = product.id
+                                                }) {
+                                                    Text("Edit")
+                                                }
+
+                                                TextButton(onClick = {
+                                                    db.collection("Cover")
+                                                        .document(product.id)
+                                                        .delete()
+                                                        .addOnSuccessListener {
+                                                            message = "Product deleted"
+                                                        }
+                                                        .addOnFailureListener {
+                                                            message = it.localizedMessage ?: "Delete failed"
+                                                        }
+                                                }) {
+                                                    Text("Delete", color = Color.Red)
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+
+                                item {
+                                    TextButton(onClick = {
+                                        auth.signOut()
+                                        adminLoggedIn = false
+                                        selectedTab = "Home"
+                                    }) {
+                                        Text("Logout", color = Color.Red)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+private suspend fun com.google.android.gms.tasks.Task<*>.awaitResult() {
+    kotlinx.coroutines.suspendCancellableCoroutine<Unit> { continuation ->
+        addOnSuccessListener {
+            if (continuation.isActive) {
+                continuation.resumeWith(Result.success(Unit))
+            }
+        }
+        addOnFailureListener {
+            if (continuation.isActive) {
+                continuation.resumeWith(Result.failure(it))
+            }
+        }
+    }
+}
+
