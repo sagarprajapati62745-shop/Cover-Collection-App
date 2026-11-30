@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "330003131786",
+    "project_id": "dk-mobile-shop",
+    "storage_bucket": "dk-mobile-shop.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:330003131786:android:9873389ab652a5e1dd2c73",
+        "android_client_info": {
+          "package_name": "com.dkcommunication.covercollection"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCUOAVjDcjzg_Jb-FXfHJk8zNx-pLCEbhI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
