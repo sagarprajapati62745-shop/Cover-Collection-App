@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
+import com.google.android.gms.tasks.Tasks
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -179,13 +180,15 @@ fun CoverCollectionApp() {
                 )
 
                 withContext(Dispatchers.IO) {
-                    if (editingId == null) {
-                        db.collection("Cover").add(data).awaitResult()
-                    } else {
-                        db.collection("Cover")
-                            .document(editingId!!)
-                            .update(data).awaitResult()
-                    }
+    if (editingId == null) {
+        Tasks.await(db.collection("Cover").add(data))
+    } else {
+        Tasks.await(
+            db.collection("Cover")
+                .document(editingId!!)
+                .update(data)
+        )
+    }
                 }
 
                 clearForm()
