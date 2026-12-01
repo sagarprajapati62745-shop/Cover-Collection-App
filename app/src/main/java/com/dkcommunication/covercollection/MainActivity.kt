@@ -419,19 +419,24 @@ fun CoverCollectionApp() {
                                         auth.signInWithEmailAndPassword(
                                             email.trim(), password
                                         ).addOnCompleteListener { task ->
-                                            busy = false
-                                            if (task.isSuccessful &&
-                                                auth.currentUser?.uid == ADMIN_UID
-                                            ) {
-                                                adminLoggedIn = true
-                                                message = "Admin login successful"
-                                            } else {
-                                                auth.signOut()
-                                                message = "Login failed: check admin account"
-                                            }
-                                        }
-                                    },
-                                    enabled = !busy,
+    busy = false
+
+    if (task.isSuccessful) {
+        val loggedInUid = auth.currentUser?.uid
+
+        if (loggedInUid == ADMIN_UID) {
+            adminLoggedIn = true
+            message = "Admin login successful"
+        } else {
+            auth.signOut()
+            message = "UID mismatch: $loggedInUid"
+        }
+    } else {
+        message = "Login Error: ${
+            task.exception?.localizedMessage ?: "Unknown error"
+        }"
+    }
+                                    }
                                     colors = ButtonDefaults.buttonColors(
                                         containerColor = Dark
                                     ),
