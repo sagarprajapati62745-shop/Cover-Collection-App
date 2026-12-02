@@ -416,37 +416,43 @@ fun CoverCollectionApp() {
                                         PasswordVisualTransformation(),
                                     modifier = Modifier.fillMaxWidth()
                                 )
-                                Button(
-                                    onClick = {
-                                        busy = true
-                                        auth.signInWithEmailAndPassword(
-                                            email.trim(), password
-                                        ).addOnCompleteListener { task ->
-    busy = false
+                          
+Button(
+    onClick = {
+        busy = true
 
-    if (task.isSuccessful) {
-        val loggedInUid = auth.currentUser?.uid
+        auth.signInWithEmailAndPassword(
+            email.trim(),
+            password
+        ).addOnCompleteListener { task ->
+            busy = false
 
-        if (loggedInUid == ADMIN_UID) {
-            adminLoggedIn = true
-            message = "Admin login successful"
-        } else {
-            auth.signOut()
-            message = "UID mismatch: $loggedInUid"
+            if (task.isSuccessful) {
+                val loggedInUid = auth.currentUser?.uid
+
+                if (loggedInUid == ADMIN_UID) {
+                    adminLoggedIn = true
+                    message = "Admin login successful"
+                } else {
+                    auth.signOut()
+                    message = "UID mismatch: $loggedInUid"
+                }
+            } else {
+                message = "Login Error: ${
+                    task.exception?.localizedMessage ?: "Unknown error"
+                }"
+            }
         }
-    } else {
-        message = "Login Error: ${
-            task.exception?.localizedMessage ?: "Unknown error"
-        }"
-    }
-                                    }
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = Dark
-                                    ),
-                                    modifier = Modifier.padding(top = 16.dp)
-                                ) {
-                                    Text("Login", color = Gold)
-                                }
+    },
+    enabled = !busy,
+    colors = ButtonDefaults.buttonColors(
+        containerColor = Dark
+    ),
+    modifier = Modifier.padding(top = 16.dp)
+) {
+    Text("Login", color = Gold)
+}
+
                                 if (message.isNotBlank()) {
                                     Text(message)
                                 }
